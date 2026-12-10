@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School Life Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- アプリ全体 -->
+    <div class="app-container">
+
+        <!-- サイドバー -->
+        <aside class="sidebar">
+
+            <h2 class="logo">School Life</h2>
+
+            <nav class="menu">
+                <a href="#" class="active" data-page="home">ホーム</a>
+                <a href="#" data-page="homework">宿題・課題</a>
+                <a href="#" data-page="tests">テスト日程</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- メインコンテンツ -->
+       <main class="main-content">
+
+            <header class="header">
+               <h2 id="page-title">ホーム</h2>
+               <p id="current-date"></p>
+            </header>
+
+            <section id="home" class="page">
+
+                <!-- あいさつ -->
+                <div class="welcome-section">
+                    <h1>おかえりなさい！</h1>
+                    <p>今日も一日頑張りましょう。</p>
+                </div>
+
+                <!-- ホーム画面のカード -->
+                <div class="dashboard-cards">
+<div class="card">
+                        <h3>未完了課題</h3>
+                        <p id="dashboard-homework-count">0</p>
+                        <span>件</span>
+                    </div>
+
+                    <div class="card">
+                        <h3>次のテスト</h3>
+                        <p id="dashboard-test-days">未登録</p>
+                    </div>
+
+                </div>
+
+
+                <!-- 時間割画像のアップロード・表示 -->
+                <div class="timetable-image-container">
+
+                    <h2>時間割画像</h2>
+
+                    <p>時間割の画像をアップロードして表示できます。</p>
+
+                    <input
+                        type="file"
+                        id="timetable-image-input"
+                        accept="image/*"
+                    >
+
+                    <div id="timetable-image-display">
+                        <p class="timetable-image-empty">時間割画像はまだ登録されていません。</p>
+                    </div>
+
+                </div>
+
+                <!-- お知らせ -->
+                <div class="notification-container">
+
+                    <h2>お知らせ</h2>
+
+                    <div id="notification-list"></div>
+
+                    <p id="notification-empty">
+                        現在、お知らせはありません。
+                    </p>
+
+                </div>
+
+                <!-- データ管理 -->
+                <div class="backup-container">
+
+                    <h2>データ管理</h2>
+
+                    <p>
+                        学校生活のデータを保存したり、
+                        保存したデータを復元したりできます。
+                    </p>
+
+                    <button id="backup-button">
+                        データをバックアップする
+                    </button>
+
+                    <p id="backup-message"></p>
+
+                    <div class="restore-area">
+
+                        <h3>データを復元する</h3>
+
+                        <input
+                            type="file"
+                            id="restore-file"
+                            accept=".json,application/json"
+                        >
+
+                        <p id="restore-file-name">
+                            ファイルが選択されていません。
+                        </p>
+
+
+                        <button id="restore-button">
+                            データを復元する
+                        </button>
+
+                        <p id="restore-message"></p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            
+            <section id="homework" class="page">
+
+                <div class="welcome-section">
+                    <h1>宿題・課題管理</h1>
+                    <p>課題を登録して、提出状況を管理しましょう。</p>
+                </div>
+
+                <!-- 課題の入力欄 -->
+                <div class="content-box homework-form">
+
+                    <h2>新しい課題を追加</h2>
+
+                    <div class="input-group">
+                        <label for="homework-title">課題名</label>
+                        <input
+                           type="text"
+                            id="homework-title"
+                            placeholder="例：数学の問題集"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="homework-date">提出期限</label>
+                        <input type="date" id="homework-date">
+                    </div>
+
+                    <button id="add-homework-button">
+                        課題を追加
+                    </button>
+
+                   <p id="homework-message"></p>
+
+                </div>
+
+                <!-- 課題一覧 -->
+                <div class="content-box homework-list">
+
+                <h2>登録した課題</h2>
+
+               <ul id="homework-items"></ul>
+
+                    <p id="homework-count">未完了の課題：0件</p>
+
+                </div>
+
+            </section>
+<section id="tests" class="page">
+
+                <h2>テスト日程管理</h2>
+
+                <div class="homework-form">
+
+                    <div class="input-group">
+                        <label for="test-name">テスト名</label>
+                       <input
+                            type="text"
+                            id="test-name"
+                            placeholder="例：中間テスト"
+                        >
+                    </div>
+
+                    <div class="input-group">
+            <label for="test-subject">教科</label>
+            <input
+                type="text"
+                id="test-subject"
+                placeholder="例：数学"
+            >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="test-date">テスト日</label>
+                        <input type="date" id="test-date">
+                    </div>
+
+                    <button id="add-test-button">
+            テストを追加
+                    </button>
+
+                    <p id="test-message"></p>
+
+                </div>
+
+                <div class="content-box">
+
+                    <h2>登録したテスト</h2>
+
+                   <p id="test-count">登録数：0件</p>
+
+                    <div id="test-items"></div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
