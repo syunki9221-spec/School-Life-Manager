@@ -1,3 +1,49 @@
+// GitHubで共有しているデータのURL
+const SHARED_DATA_URL =
+    "./shared-data.json";
+
+// 共有データを保存する変数
+let sharedHomeworkList = [];
+let sharedTestList = [];
+let sharedTimetableImage = "";
+
+// GitHubから共有データを読み込む
+async function loadSharedData() {
+
+    try {
+
+        const response = await fetch(
+            SHARED_DATA_URL + "?t=" + Date.now()
+        );
+
+        if (!response.ok) {
+            throw new Error("共有データを読み込めませんでした。");
+        }
+
+        const data = await response.json();
+
+        sharedHomeworkList = Array.isArray(data.homeworkList)
+            ? data.homeworkList
+            : [];
+
+        sharedTestList = Array.isArray(data.testList)
+            ? data.testList
+            : [];
+
+        sharedTimetableImage =
+            typeof data.timetableImage === "string"
+                ? data.timetableImage
+                : "";
+
+        console.log("共有データを読み込みました！");
+
+    } catch (error) {
+
+        console.error("共有データの読み込みエラー:", error);
+
+    }
+
+}
 // データを保存する共通関数
 function saveData(key, data) {
 
