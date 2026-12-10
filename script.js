@@ -308,6 +308,34 @@ sortedHomeworkList.forEach(function(homework) {
         homeworkItems.appendChild(li);
 
     });
+    // 共有された宿題を表示
+sharedHomeworkList.forEach(function(homework) {
+
+    const li = document.createElement("li");
+    li.className = "homework-item";
+
+    const info = document.createElement("div");
+    info.className = "homework-info";
+
+    const name = document.createElement("div");
+    name.className = "homework-name";
+    name.textContent = homework.title;
+
+    const deadline = document.createElement("div");
+    deadline.className = "homework-deadline";
+    deadline.textContent = "提出期限：" + homework.date;
+
+    const sharedLabel = document.createElement("div");
+    sharedLabel.textContent = "共有";
+
+    info.appendChild(name);
+    info.appendChild(deadline);
+    info.appendChild(sharedLabel);
+
+    li.appendChild(info);
+    homeworkItems.appendChild(li);
+
+});
 
         homeworkCount.textContent =
     "未完了の課題：" + incompleteCount + "件";
@@ -569,6 +597,38 @@ function displayTests() {
         testItems.appendChild(testItem);
 
     });
+
+    // 共有されたテストを表示
+sharedTestList.forEach(function(test) {
+
+    const testItem = document.createElement("div");
+    testItem.className = "test-item";
+
+    const testInfo = document.createElement("div");
+    testInfo.className = "test-info";
+
+    const name = document.createElement("h3");
+    name.textContent = test.name;
+
+    const subject = document.createElement("p");
+    subject.textContent = "教科：" + test.subject;
+
+    const date = document.createElement("p");
+    date.textContent = "日付：" + test.date;
+
+    const sharedLabel = document.createElement("p");
+    sharedLabel.textContent = "共有";
+
+    testInfo.appendChild(name);
+    testInfo.appendChild(subject);
+    testInfo.appendChild(date);
+    testInfo.appendChild(sharedLabel);
+
+    testItem.appendChild(testInfo);
+
+    testItems.appendChild(testItem);
+
+});
 
     testCount.textContent =
     `登録数：${testList.length}件`;
@@ -1211,6 +1271,21 @@ timetableImageInput.addEventListener("change", function(event) {
 
         }
     };
+loadSharedData().then(function() {
+
+    console.log("共有された宿題：", sharedHomeworkList);
+    console.log("共有されたテスト：", sharedTestList);
+    console.log("共有された時間割画像：", sharedTimetableImage);
+
+    // 共有データを読み込んだあとに画面を更新
+    displayHomeworks();
+    displayTests();
+    updateDashboard();
+
+});
+
+
+    
 
     reader.readAsDataURL(file);
 
