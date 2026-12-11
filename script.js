@@ -1146,7 +1146,9 @@ const timetableImageDisplay = document.getElementById(
 
 // 保存済みの画像を表示する関数
 // 保存済みの時間割画像を表示する関数
-function displayTimetableImage(imageData) {
+
+// 時間割画像を表示する関数
+function displayTimetableImage(imageData, isShared = false) {
 
     timetableImageDisplay.innerHTML = "";
 
@@ -1154,7 +1156,7 @@ function displayTimetableImage(imageData) {
     const image = document.createElement("img");
 
     image.src = imageData;
-    image.alt = "アップロードした時間割";
+    image.alt = "時間割";
 
     image.style.width = "100%";
     image.style.maxWidth = "700px";
@@ -1162,45 +1164,42 @@ function displayTimetableImage(imageData) {
 
     timetableImageDisplay.appendChild(image);
 
+    // 共有画像には削除ボタンを付けない
+    if (!isShared) {
 
-    // 削除ボタンを作成
-    const deleteButton = document.createElement("button");
+        const deleteButton = document.createElement("button");
 
-    deleteButton.textContent = "時間割画像を削除";
+        deleteButton.textContent = "時間割画像を削除";
+        deleteButton.className = "timetable-image-delete-button";
 
-    deleteButton.className = "timetable-image-delete-button";
+        deleteButton.addEventListener("click", function() {
 
+            const confirmed = confirm(
+                "時間割画像を削除しますか？"
+            );
 
-    // 削除ボタンの処理
-    deleteButton.addEventListener("click", function() {
+            if (!confirmed) {
+                return;
+            }
 
-        const confirmed = confirm(
-            "時間割画像を削除しますか？"
-        );
+            localStorage.removeItem("timetableImage");
 
-        if (!confirmed) {
-            return;
-        }
+            timetableImageDisplay.innerHTML =
+                "<p class='timetable-image-empty'>" +
+                "時間割画像はまだ登録されていません。" +
+                "</p>";
 
-        // 保存した画像を削除
-        localStorage.removeItem("timetableImage");
+            timetableImageInput.value = "";
 
-        // 表示を初期状態に戻す
-        timetableImageDisplay.innerHTML =
-            "<p class='timetable-image-empty'>" +
-            "時間割画像はまだ登録されていません。" +
-            "</p>";
+        });
 
-        // ファイル選択欄をリセット
-        timetableImageInput.value = "";
+        timetableImageDisplay.appendChild(deleteButton);
 
-    });
-
-
-    // ボタンを画面に追加
-    timetableImageDisplay.appendChild(deleteButton);
+    }
 
 }
+
+
 
 // 保存済み画像を読み込む
 const savedTimetableImage = localStorage.getItem(
@@ -1283,6 +1282,10 @@ loadSharedData().then(function() {
     displayTests();
     updateDashboard();
 
+    // 共有された時間割画像を表示
+if (sharedTimetableImage) {
+    displayTimetableImage(sharedTimetableImage, true);
+}
 });
     
 
