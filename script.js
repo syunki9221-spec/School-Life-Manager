@@ -1217,7 +1217,7 @@ timetableImageInput.addEventListener("change", function(event) {
     const file = event.target.files[0];
 
     if (!file) {
-      return;
+        return;
     }
 
     // 対応する画像形式
@@ -1270,14 +1270,18 @@ timetableImageInput.addEventListener("change", function(event) {
 
         }
     };
-    
+
+    reader.readAsDataURL(file);
+
+});
+
+
+// GitHubから共有データを読み込む
 loadSharedData().then(function() {
 
-    console.log("共有された宿題：", sharedHomeworkList);
-    console.log("共有されたテスト：", sharedTestList);
-    console.log("共有された時間割画像：", sharedTimetableImage);
+    console.log("共有データを読み込みました");
 
-    // 共有データを読み込んだあとに画面を更新
+    // 共有された宿題・テストを表示
     displayHomeworks();
     displayTests();
     updateDashboard();
@@ -1286,11 +1290,5 @@ loadSharedData().then(function() {
     if (sharedTimetableImage) {
         displayTimetableImage(sharedTimetableImage, true);
     }
-
-    
-});
-    
-
-    reader.readAsDataURL(file);
 
 });
