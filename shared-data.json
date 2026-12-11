@@ -1,6 +1,18 @@
 {
-  "homeworkList":[],
-  "testList":[],
-  "timetableImage":""
+  "homeworkList": [
+    {
+      "title": "共有テスト用の宿題",
+      "date": "2026-12-20",
+      "completed": false
+    }
+  ],
+  "testList": [
+    {
+      "id": 1,
+      "name": "共有テスト用の試験",
+      "subject": "数学",
+      "date": "2026-12-25"
+    }
+  ],
+  "timetableImage": ""
 }
-
