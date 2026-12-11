@@ -1283,9 +1283,14 @@ loadSharedData().then(function() {
     updateDashboard();
 
     // 共有された時間割画像を表示
-if (sharedTimetableImage) {
-    displayTimetableImage(sharedTimetableImage, true);
-}
+    if (sharedTimetableImage) {
+        displayTimetableImage(sharedTimetableImage, true);
+    }
+
+    // 共有された時間割画像を表示
+    if (sharedTimetableImage) {
+        displayTimetableImage(sharedTimetableImage, true);
+    }
 });
     
 
