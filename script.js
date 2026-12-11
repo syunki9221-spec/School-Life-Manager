@@ -1271,6 +1271,7 @@ timetableImageInput.addEventListener("change", function(event) {
 
         }
     };
+    
 loadSharedData().then(function() {
 
     console.log("共有された宿題：", sharedHomeworkList);
@@ -1283,8 +1284,6 @@ loadSharedData().then(function() {
     updateDashboard();
 
 });
-
-
     
 
     reader.readAsDataURL(file);
