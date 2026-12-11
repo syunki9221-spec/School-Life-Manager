@@ -1155,7 +1155,15 @@ function displayTimetableImage(imageData, isShared = false) {
     // 画像を作成
     const image = document.createElement("img");
 
-    image.src = imageData;
+      // 画像の読み込み先を設定
+    if (
+        imageData.startsWith("data:") ||
+        imageData.startsWith("http")
+    ) {
+        image.src = imageData;
+    } else {
+        image.src = "./" + imageData;
+    }
     image.alt = "時間割";
 
     image.style.width = "100%";
