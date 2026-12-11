@@ -1277,6 +1277,8 @@ timetableImageInput.addEventListener("change", function(event) {
 
 
 // GitHubから共有データを読み込む
+console.log("共有データ読み込み処理を開始します");
+
 loadSharedData().then(function() {
 
     console.log("共有データを読み込みました");
